@@ -312,7 +312,7 @@ body {
   gap: 30px;
 }
 
-.navbar ul li a {
+.navbar ul li a {   
   color: #e0e0e0;
   text-decoration: none;
   font-size: 1rem;
@@ -322,7 +322,7 @@ body {
 
 .navbar ul li a:hover,
 .navbar ul li a.active {
-  color: rgb(117, 48, 48);   /* gold hover effect */
+  color: rgb(117, 48, 48);   /* red hover effect */
   border-bottom: 2px solid rgb(117, 48, 48);
   padding-bottom: 3px;
 }

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Shop - Bootstrap</title>
+
+  <!-- Bootstrap CSS  -->
+   <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="view.css">
+   <link rel="stylesheet" href="gallery.css">
+   <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+   <script src="gallery.js"></script>
+   
+   <style>
+ 
+     .artwork-container {
+       max-width: 1400px;
+       margin: 60px auto;
+       padding: 40px;
+       display: flex;
+       gap: 60px;
+       align-items: center;
+     }
+     
+     .artwork-image {
+       flex: 3;
+     }
+     
+     .artwork-image img {
+       width: 100%;
+       border-radius: 12px;
+       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+     }
+     
+     .artwork-info {
+       flex: 1;
+     }
+     
+     .artwork-info h2 {
+       font-size: 3rem;
+       font-weight: 700;
+       margin-bottom: 20px;
+     }
+     
+     .artwork-info .text-primary {
+       margin-bottom: 20px;
+     }
+     
+     .artwork-info .desc {
+       color: #333;
+       line-height: 1.6;
+       margin-bottom: 30px;
+     }
+     
+     .buttons {
+       display: flex;
+       gap: 10px;
+     }
+     
+     .buttons .btn {
+       flex: 1.5;
+       padding: 8px 32px;
+       font-size: 1rem;
+       font-weight: 60050;
+     }
+     
+     
+     .modal-content {
+       border-radius: 16px;
+     }
+     
+     .success-icon {
+       font-size: 4rem;
+       text-align: center;
+       margin-bottom: 20px;
+     }
+     
+     .success-message {
+       text-align: center;
+       color: #666;
+       margin-bottom: 30px;
+       line-height: 1.6;
+     }
+     
+     .price-display {
+       background: #f5f5f5;
+       padding: 12px;
+       border-radius: 8px;
+       font-size: 1.2rem;
+       font-weight: 700;
+       text-align: center;
+     }
+     
+     .note {
+       font-size: 0.85rem;
+       color: #666;
+       margin-top: 5px;
+     }
+     
+     .footer-container {
+       margin-top: 60px;
+       background: #280808;
+       color: white;
+       padding: 20px;
+       text-align: center;
+     }
+     
+     @media (max-width: 968px) {
+       .artwork-container {
+         flex-direction: column;
+         padding: 20px;
+       }
+       
+       .artwork-info h2 {
+         font-size: 2rem;
+       }
+       
+       .buttons {
+         flex-direction: column;
+       }
+     }
+   </style>
+</head>
+<body>
+<!--HERO -->
+<header class="text-center text-white py-0 bg-dark" style="background:url('https://i.pinimg.com/originals/38/83/97/38839707ad69dd30e627e19f431f724a.jpg') center/cover no-repeat;"> 
+
+ <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="bootstrap.html">Studio Treasures</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" aria-current="page" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="collection.html">Collection</a></li>
+                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#accountModal">
+                    Account
+                </button>
+                <!--buttons-->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#contactUsModal">
+                    Contact Us
+                </button>
+            </ul>
+        </div>
+    </div>
+</nav>
+</header>
+
+<!-- Contact Us Modal -->
+<div class="modal fade" id="contactUsModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="ContactLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="ContactLabel">Contact Us</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm" novalidate>
+                    <div class="mb-3">
+                        <label for="contactFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="contactFirstName" required>
+                        <div class="invalid-feedback">First name is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactSecondName" class="form-label">Second Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="contactSecondName" required>
+                        <div class="invalid-feedback">Second name is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactEmail" class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="contactEmail" required>
+                        <div class="invalid-feedback">Valid email is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactPhone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="contactPhone" required>
+                        <div class="invalid-feedback">Phone number is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactCompany" class="form-label">Company Name (optional)</label>
+                        <input type="text" class="form-control" id="contactCompany">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactSubject" class="form-label">Subject / Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="contactSubject" rows="3" required></textarea>
+                        <div class="invalid-feedback">Subject is required.</div>
+                    </div>
+
+                    <div id="contactSuccessMessage" class="alert alert-success" style="display:none;">
+                        Message sent successfully!
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="contactSubmitBtn">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal (Account Modal) -->
+<div class="modal fade" id="accountModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="LoginLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="LoginLabel">Login</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label for="loginGmail" class="form-label">Gmail <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="loginGmail" required>
+                        <div class="invalid-feedback">Valid Gmail is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginPassword" class="form-label">Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="loginPassword" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="loginPassword">👁️‍🗨️</button>
+                        </div>
+                        <div class="invalid-feedback">Password is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <a href="#" id="noAccountLink" style="text-decoration: none; color: #0d6efd; cursor: pointer;">No account yet?</a>
+                    </div>
+
+                    <div id="loginSuccessMessage" class="alert alert-success" style="display:none;">
+                        Account logged in!
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div class="modal fade" id="signupModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="SignupLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="SignupLabel">Sign Up</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="signupForm" novalidate>
+                    <div class="mb-3">
+                        <label for="signupFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="signupFirstName" required>
+                        <div class="invalid-feedback">First name is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupSecondName" class="form-label">Second Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="signupSecondName" required>
+                        <div class="invalid-feedback">Second name is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupBirthday" class="form-label">Birthday <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="signupBirthday" required>
+                        <div class="invalid-feedback">Birthday is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupGender" class="form-label">Gender <span class="text-danger">*</span></label>
+                        <select class="form-select" id="signupGender" required>
+                            <option value="" selected disabled>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                        <div class="invalid-feedback">Gender is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupPhone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="signupPhone" required>
+                        <div class="invalid-feedback">Phone number is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupGmail" class="form-label">Gmail <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="signupGmail" required>
+                        <div class="invalid-feedback">Valid Gmail is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupPassword" class="form-label">Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="signupPassword" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="signupPassword">👁️‍🗨️</button>
+                        </div>
+                        <div class="invalid-feedback">Password is required.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signupRetypePassword" class="form-label">Retype Password <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="signupRetypePassword" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button" data-target="signupRetypePassword">👁️‍🗨️</button>
+                        </div>
+                        <div class="invalid-feedback">Passwords don't match.</div>
+                    </div>
+
+                    <div id="signupSuccessMessage" class="alert alert-success" style="display:none;">
+                        Account created!
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="createAccountBtn">Create Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Purchase Modal (Buy Canvas) -->
+<div class="modal fade" id="purchaseModal" tabindex="-1" aria-labelledby="purchaseModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="purchaseModalLabel">Fill out this form!</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="purchaseForm">
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactNumber" class="form-label">Contact Number</label>
+                        <input type="tel" class="form-control" id="contactNumber" placeholder="09XXXXXXXXX" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailAddress" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="emailAddress" placeholder="yourname@gmail.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Price</label>
+                        <div class="price-display">₱10,000,000</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="quantity" value="1" min="1" max="5" required>
+                        <p class="note">(Maximum of 5 pieces per customer)</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="paymentMethod" class="form-label">Payment Method</label>
+                        <select class="form-select" id="paymentMethod" required>
+                            <option value="">Choose a payment method</option>
+                            <option value="credit">Credit Card</option>
+                            <option value="debit">Debit Card</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary w-100" id="confirmPurchaseBtn">Confirm Purchase</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal (Add to Collection) -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="success-icon">🎨</div>
+                <h2 class="modal-title fs-4 mb-3" id="successModalLabel">Added to Your Collection!</h2>
+                <p class="success-message">Your artwork has been successfully added to your collection.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary w-100" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Artwork Display -->
+<main class="artwork-container">
+    <div class="artwork-image">
+      <img src="c:\Users\Nikki\Downloads\images\Famous-Paintings-36-1.jpg" alt="School of Athens by Raffaello Sanzio">
+    </div>
+
+    <div class="artwork-info">
+      <h2>The School of Athens <br></h2></br>
+      <p class="text-primary"> <i>Artist: Raffaello Sanzio <br> Year: 1509-1511 <br> Medium: Fresco (painted on wet plaster)<br></em></p><i></i>
+
+      <p class="desc">
+        The School of Athens represents the pursuit of knowledge, reason, and truth.
+        Each figure symbolizes a discipline of learning — philosophy, science, mathematics, art, and logic.
+        It celebrates the unity of classical wisdom and Christian humanism, showing how knowledge and faith can coexist.
+      </p>
+
+      <div class="buttons">
+        <button type="button" class="btn btn-primary" id="buyCanvasBtn">Buy Canvas</button>
+        <button type="button" class="btn btn-secondary" id="addToCollectionBtn">Add to Collection</button>
+      </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<div class="footer-container">
+  <footer>
+    <p>© 2025 Studio Treasures-Shop | Designed by us</p>
+  </footer>
+</div>
+
+<script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Buy Canvas Button - Opens Purchase Modal
+    document.getElementById('buyCanvasBtn').addEventListener('click', function() {
+        const purchaseModal = new bootstrap.Modal(document.getElementById('purchaseModal'));
+        purchaseModal.show();
+    });
+
+    // Add to Collection Button - Opens Success Modal
+    document.getElementById('addToCollectionBtn').addEventListener('click', function() {
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        successModal.show();
+    });
+
+    // Confirm Purchase Button
+    document.getElementById('confirmPurchaseBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        const form = document.getElementById('purchaseForm');
+        
+        if (form.checkValidity()) {
+            // Close purchase modal
+            const purchaseModal = bootstrap.Modal.getInstance(document.getElementById('purchaseModal'));
+            purchaseModal.hide();
+            
+            // Show success alert
+            alert('Purchase confirmed! Thank you for your order.');
+        } else {
+            form.reportValidity();
+        }
+    });
+
+    // Toggle password visibility (existing functionality)
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        button.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+            } else {
+                input.type = 'password';
+            }
+        });
+    });
+
+    // No Account Link - Switch to Signup Modal
+    document.getElementById('noAccountLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        const loginModal = bootstrap.Modal.getInstance(document.getElementById('accountModal'));
+        loginModal.hide();
+        
+        const signupModal = new bootstrap.Modal(document.getElementById('signupModal'));
+        signupModal.show();
+    });
+</script>
+
+</body>
+</html>

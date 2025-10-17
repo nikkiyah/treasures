@@ -1,0 +1,220 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink&display=swap');
+
+body {
+   font-family: "Times New Roman", Times, serif;
+}
+
+h1 {
+      font-family: Arial, Helvetica, sans-serif;
+}
+
+h2 {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2 rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+/* ===== General Page Style ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-image: #f4f4f4;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+}
+
+footer {
+  text-align: center;
+  margin: 0px 0;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* ===== Artwork Section ===== */
+.artwork-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+  width: 90%;
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 40px 60px;
+  min-height: 80vh; /* almost fills the screen */
+}
+
+/* ===== Image ===== */
+.artwork-image img {
+  width: 90vh;
+  max-height: 200vh;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.artwork-image  {
+  transform: scale(1.02);
+}
+
+/* ===== Info Section ===== */
+.artwork-info {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.artwork-info h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #2c1a10;
+}
+
+.artist {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* ===== Buttons ===== */
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background-color: #3d0c02;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #5a1a0f;
+}
+
+.btn-secondary {
+  background-color: #7b3f26;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #944c2d;
+}
+
+/* ===== View Full Artwork Button ===== */
+.view-full {
+  background: none;
+  border: none;
+  color: #1a0dab;
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.view-full:hover {
+  color: #571b9b;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .artwork-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .artwork-image img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .artwork-info {
+    width: 100%;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .view-full {
+    align-self: center;
+  }
+}
+
+footer {
+  background-color: #280808; /* Fill entire footer */
+  color: white;          /* Text color */
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;           /* Ensure full width */
+  margin: 0;             /* Remove spacing */
+}
+
+/* Logo / Title */
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.navbar-brand span {
+  color: rgb(117, 48, 48);   /* accent color (gold) for 'Treasures' */
+}
+
+/* Navigation Links */
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar ul li a {   
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: rgb(117, 48, 48);   /* red hover effect */
+  border-bottom: 2px solid rgb(117, 48, 48);
+  padding-bottom: 3px;
+}

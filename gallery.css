@@ -124,6 +124,7 @@ width: 80%;
   letter-spacing: 0.5px;
   display: block;
   align-self: flex-end;
+  gap: 10px;
 
 }
 .btn-link {
@@ -138,12 +139,14 @@ width: 80%;
   align-content: center;
 }
 
-.btn-secondary {
+.btn-primary {
   background-color: #280608 !important;  /* Dark Gray */
   border-color: #280608 !important;
   color: #fff !important;
+  gap: 15px;
+  
 }
-.btn-secondary:hover {
+.btn-primary:hover {
   background: linear-gradient #eee0e0;
   color: #eee0e0;
   transform: scale(1.07);
@@ -208,4 +211,325 @@ footer, nav {
   color: rgb(117, 48, 48);   /* gold hover effect */
   border-bottom: 2px solid rgb(117, 48, 48);
   padding-bottom: 3px;
+}
+
+.btn-secondary {
+  background-color: #280608 !important;  /* Dark Gray */
+  border-color: #280608 !important;
+  color: #fff !important;
+  gap: 0px;
+}
+.btn-secondary:hover {
+  background: linear-gradient #eee0e0;
+  color: #eee0e0;
+  transform: scale(1.07);
+  transition: background 1s, transform 1s;
+}
+
+
+/* ===== Overlay Styles (No JS Needed) ===== */
+.buy-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  transition: opacity 0.4s ease;
+}
+
+.buy-overlay:target {
+  display: flex;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.buy-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px 35px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  position: relative;
+  transform: translateY(40px);
+  animation: slideUp 0.4s ease forwards;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.buy-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.buy-content img {
+  width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.buy-form {
+  width: 100%;
+}
+
+.buy-form input,
+.buy-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Buy Canvas Overlay ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+.overlay.show {
+  display: flex;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Blur background */
+body.overlay-active .gallery,
+body.overlay-active nav,
+body.overlay-active footer {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Overlay box */
+.overlay-content {
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  animation: popIn 0.35s ease;
+  position: relative;
+}
+
+/* Smooth popup animation */
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-size: 30px;
+  text-decoration: none;
+  color: #666;
+  transition: 0.2s ease;
+}
+.close-btn:hover {
+  color: #000;
+  transform: scale(1.2);
+}
+
+/* Art preview inside overlay */
+.art-preview {
+  margin-bottom: 20px;
+}
+.art-preview img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  margin-bottom: 10px;
+}
+.art-preview h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===== Buy Canvas Overlay ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+.overlay:target {
+  display: flex;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Blur everything behind */
+.overlay:target ~ *:not(.overlay) {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== Popup box ===== */
+.overlay-content {
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  animation: popIn 0.35s ease;
+  position: relative;
+}
+
+/* Smooth popup animation */
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Close Button ===== */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-size: 30px;
+  text-decoration: none;
+  color: #666;
+  transition: 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #000;
+  transform: scale(1.2);
+}
+
+.price-text {
+  font-weight: bold;
+  font-size: 1rem;
+  background-color: #f2f2f2;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  pointer-events: none;  /* makes it non-clickable */
+  user-select: none;     /* prevents text selection */
+}
+
+/* ===== Success Overlay ===== */
+.success-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+}
+
+/* show when targeted */
+.success-overlay:target {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== Success Box ===== */
+.success-box {
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 30px 25px;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  animation: popIn 0.3s ease;
+}
+
+.success-box h2 {
+  color: #3c0000;
+  margin-bottom: 10px;
+}
+
+.success-box p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* ===== OK Button ===== */
+.success-box .btn {
+  text-decoration: none;
+  background-color: #3c0000;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.success-box .btn:hover {
+  background-color: #5c0000;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }

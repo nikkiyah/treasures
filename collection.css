@@ -1,0 +1,117 @@
+
+
+/* Body Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Times New Roman", Times, serif;
+    background: #f9f9f9;
+    color: #333;
+}
+
+/* Main Content - Pushes footer down */
+.main-content {
+    flex: 1 0 auto;
+    padding: 20px 0;
+}
+
+/* Cart Container */
+.cart-container {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Headings */
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Paragraphs */
+p {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Button Styles */
+.btn-secondary {
+    background-color: #280608 !important;
+    border-color: #280608 !important;
+    color: #fff !important;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.07);
+    transition: transform 0.3s;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #1f1f1f;
+    padding: 15px 50px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f8f8f8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.navbar ul li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+    color: rgb(117, 48, 48);
+    border-bottom: 2px solid rgb(117, 48, 48);
+    padding-bottom: 3px;
+}
+
+/* Footer Styles */
+.footer-container {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+footer {
+    background-color: #280808;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    margin: 0;
+}
+
+.footer-container footer p {
+    color: white;
+}
