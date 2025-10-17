@@ -1,0 +1,211 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink&display=swap');
+
+body {
+   font-family: "Times New Roman", Times, serif;
+}
+
+h1 {
+      font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  margin-top: 40px;     /* pushes it down from navbar */
+  margin-bottom: 20px;  /* space before gallery starts */
+  font-size: 2 rem;     /* bigger heading */
+  font-weight: bold;
+  text-align: center;
+  
+}
+
+p.text-primary {
+  color: #333 !important; /* Bootstrap 5 primary color */
+  font-style: italic;
+}
+
+h5, .bold-text {
+    font-weight: bold;
+    text-align: center;
+}
+
+p{
+    text-align: center;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 20px;
+  max-width: 2000px;
+  margin: 50px auto;
+  padding: 0 40px;
+}
+
+.box {
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 1rem;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 12px 20px 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  transition: transform 2s, box-shadow 2s;
+  position: relative;
+}
+
+.box:hover {
+  transform: translateY(1px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(106,130,251,0.13),
+              0 3px 12px rgba(252,92,125,0.10);
+  border-color: #280608;
+}
+
+.box img {
+  width: 390px;
+  min-height: 400px;  
+  max-height: 40vh;  
+  padding: 2px;            /* Bootstrap card-img-top default height */
+  object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(106,130,251,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  flex-shrink: 0;
+}
+
+.box-title {
+  font-size: 1.08em;
+  color: #333;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.box-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+    gap: 10px;
+    align-items: center;
+}
+.box-buttons .btn-link, .box-buttons .btn-buy {
+width: 80%;
+  text-align: center;
+  padding: 10px;
+}
+
+.btn-buy {
+  background: linear-gradient #eee0e0;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.9rem;
+  box-shadow: 0 2px 8px rgba(255,94,98,0.10);
+  transition: background 0.2s, transform 0.2s;
+  margin-top: auto;
+  letter-spacing: 0.5px;
+  display: block;
+  align-self: flex-end;
+
+}
+.btn-link {
+  color: #333 !important;
+}
+
+.btn-link:hover {
+  background: linear-gradient #eee0e0;
+  color: #eee0e0;
+  transform: scale(1.07);
+  transition: background 1s, transform 1s;
+  align-content: center;
+}
+
+.btn-secondary {
+  background-color: #280608 !important;  /* Dark Gray */
+  border-color: #280608 !important;
+  color: #fff !important;
+}
+.btn-secondary:hover {
+  background: linear-gradient #eee0e0;
+  color: #eee0e0;
+  transform: scale(1.07);
+  transition: background 1s, transform 1s;
+}
+
+/* FOOTER STYLES */
+footer, nav {
+  background-color: #280808; /* Fill entire footer */
+  color: white;          /* Text color */
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;           /* Ensure full width */
+  margin: 0;             /* Remove spacing */
+}
+
+.footer-container footer p{
+  color: white;
+
+}   
+/* Navigation Bar */
+.navbar {
+  background-color: #1f1f1f;   /* deep gray-black for contrast */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;          /* more breathing space */
+  font-family: 'Poppins', sans-serif;  /* modern clean font */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3); /* subtle shadow */
+}
+
+/* Logo / Title */
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.navbar-brand span {
+  color: rgb(117, 48, 48);   /* accent color (gold) for 'Treasures' */
+}
+
+/* Navigation Links */
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar ul li a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: rgb(117, 48, 48);   /* gold hover effect */
+  border-bottom: 2px solid rgb(117, 48, 48);
+  padding-bottom: 3px;
+}
